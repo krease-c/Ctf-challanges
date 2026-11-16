@@ -1,0 +1,26 @@
+name: "Git Archaeology"
+author: "TBD"
+category: misc
+difficulty: easy
+value: 100
+type: standard          # CTFd static flag
+description: |
+  Skyline's two developers split the vault recovery phrase between them
+  "for safety". Then both swore they deleted their halves from the repo.
+
+  Git remembers more than people think. Recover both halves of the phrase.
+
+  Submit the full phrase wrapped as flag{...}
+flags:
+  - flag{g1t_n3v3r_f0rg3ts_4nyth1ng}
+files:
+  - dist/skyline-weather.zip
+hints:
+  - content: "One developer had unfinished work they put aside instead of committing."
+    cost: 10
+  - content: "A commit that no branch or tag points to still exists until garbage collection runs. Ask git to check its object database."
+    cost: 20
+tags:
+  - git
+  - stash
+  - dangling-objects

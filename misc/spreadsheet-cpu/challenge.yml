@@ -1,0 +1,31 @@
+name: "Spreadsheet CPU"
+author: "TBD"
+category: misc
+difficulty: hard
+value: 400
+type: standard          # CTFd static flag
+description: |
+  Skyline's finance team didn't trust IT, so they built their own password
+  vault, inside a spreadsheet. No macros, no VBA, "just formulas".
+
+  They say it's unbreakable. Find the password that opens the vault.
+
+  Needs Excel 2013+, LibreOffice Calc or another tool that can read .xlsx.
+  The vault may take a few seconds to calculate.
+
+  Flag format: flag{...}
+flags:
+  - flag{c3ll_by_c3ll_th3_cpu_t1cks}
+files:
+  - dist/vault.xlsx
+hints:
+  - content: "There's more to this workbook than one sheet. Some sheets are hidden harder than others."
+    cost: 50
+  - content: "Each row of 'core' is one clock tick. Work out what one row does and you've worked out the whole machine."
+    cost: 75
+  - content: "Write a disassembler. Every step of the check is reversible."
+    cost: 100
+tags:
+  - excel
+  - vm
+  - reversing

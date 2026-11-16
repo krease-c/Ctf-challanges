@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+# scratch output from solvers
+solution/fixed.png
+**/solution/fixed.png
+.DS_Store

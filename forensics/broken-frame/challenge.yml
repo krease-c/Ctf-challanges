@@ -1,0 +1,29 @@
+name: "Broken Frame"
+author: "TBD"
+category: forensics
+difficulty: easy
+value: 100
+type: standard          # CTFd static flag
+description: |
+  We seized the intruder's laptop. Among their files was a scan of a note,
+  but it won't open. The scanner software is known to "forget" things when
+  it crashes.
+
+  Recover the scan and find out what they were hiding.
+
+  Flag format: flag{...}
+flags:
+  - flag{m4g1c_byt3s_4nd_h1dd3n_tr41l3rs}
+files:
+  - dist/snapshot.dat
+hints:
+  - content: "Every file type starts with a signature. What should a PNG start with?"
+    cost: 10
+  - content: "A PNG has more than one thing to fix. pngcheck will tell you what's wrong."
+    cost: 15
+  - content: "Image viewers stop reading at IEND. Does the file stop there too?"
+    cost: 25
+tags:
+  - file-signatures
+  - png
+  - carving
