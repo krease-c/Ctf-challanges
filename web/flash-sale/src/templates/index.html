@@ -1,0 +1,63 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northwind Rewards</title>
+<style>
+ :root{--bg:#0a0f0d;--card:#121a17;--line:#1f2d28;--ink:#e9f5ef;--sub:#8fa89d;--g:#10b981;--g2:#34d399}
+ *{box-sizing:border-box}
+ body{margin:0;font-family:"Segoe UI",system-ui,Roboto,sans-serif;color:var(--ink);
+   background:radial-gradient(800px 400px at 90% -10%,#0d3a2b 0,transparent 55%),var(--bg)}
+ header{padding:18px 24px;border-bottom:1px solid var(--line);font-weight:800;letter-spacing:.4px}
+ header b{color:var(--g2)}
+ main{max-width:680px;margin:0 auto;padding:36px 20px}
+ .wallet{background:linear-gradient(135deg,#0f2e24,#0b1a15);border:1px solid var(--line);
+   border-radius:18px;padding:24px;margin-bottom:22px}
+ .bal{font-size:40px;font-weight:800;letter-spacing:.5px}
+ .bal small{font-size:15px;color:var(--sub);font-weight:600}
+ .row{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px}
+ .card{flex:1;min-width:260px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+ h2{font-size:15px;margin:0 0 10px;color:var(--g2)}
+ code{background:#06100c;border:1px solid var(--line);border-radius:7px;padding:3px 8px;color:var(--g2);
+   font-family:ui-monospace,Menlo,Consolas,monospace}
+ button{margin-top:12px;width:100%;padding:12px;border:0;border-radius:10px;font-weight:700;font-size:15px;
+   cursor:pointer;color:#042016;background:linear-gradient(135deg,var(--g),var(--g2))}
+ .muted{color:var(--sub);font-size:13px;line-height:1.5}
+ .tag{display:inline-block;font-size:11px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--sub)}
+ pre{background:#06100c;border:1px solid var(--line);border-radius:8px;padding:10px;color:#a7f3d0;
+   font-size:12px;overflow:auto;margin-top:10px}
+</style></head><body>
+<header>NORTHWIND <b>Rewards</b></header>
+<main>
+  <div class="wallet">
+    <span class="tag">Wallet balance</span>
+    <div class="bal">{{ acc.balance }} <small>credits</small></div>
+    <p class="muted" style="margin:6px 0 0">Welcome gift: one single-use voucher worth {{ value }} credits.</p>
+  </div>
+
+  <div class="row">
+    <div class="card">
+      <h2>Redeem your voucher</h2>
+      <p class="muted">Your welcome voucher code:<br><code>{{ code }}</code><br>
+        <span class="tag" style="margin-top:8px">single use</span></p>
+      <form method="post" action="/redeem">
+        <input type="hidden" name="code" value="{{ code }}">
+        <button type="submit">Redeem +{{ value }}</button>
+      </form>
+    </div>
+    <div class="card">
+      <h2>Rewards store</h2>
+      <p class="muted">Premium reward: <b>The Flag</b><br>Price: <b>{{ price }}</b> credits.</p>
+      <form method="post" action="/buy">
+        <button type="submit">Buy the Flag ({{ price }})</button>
+      </form>
+      {% if acc.bought %}<p class="muted" style="margin-top:8px;color:#34d399">Purchased.</p>{% endif %}
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:22px">
+    <h2>API</h2>
+    <p class="muted">Endpoints return JSON. Your account is tracked by cookie.</p>
+    <pre>POST /redeem   code=&lt;voucher&gt;     -> {"ok":true,"balance":N}
+POST /buy                        -> {"ok":true,"flag":"..."} when balance &ge; {{ price }}
+GET  /reset                      -> resets your wallet</pre>
+  </div>
+</main></body></html>

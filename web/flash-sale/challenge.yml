@@ -1,0 +1,29 @@
+name: "Northwind Rewards"
+author: "TBD"
+category: web
+difficulty: hard
+value: 450
+type: standard          # CTFd static flag
+description: |
+  Northwind's loyalty programme lets members spend points on rewards. New
+  members get 2,000 points and a one-time welcome promo. The headline reward,
+  the "Platinum Mystery Reward", costs 10,000 points.
+
+  Become a member and claim the Platinum reward.
+
+  Connection: http://HOST:PORT
+
+  Flag format: flag{...}
+flags:
+  - flag{r4c3_c0nd1t10ns_sp3nd_1t_tw1c3}
+connection_info: "http://HOST:PORT"
+hints:
+  - content: "Fair play tops you out at 3,000 points, short of 10,000. Look hard at how applying the welcome promo adds points - check, then credit."
+    cost: 40
+  - content: "Race condition (TOCTOU). Send many promo-apply requests at the same instant so they all pass the 'already redeemed?' check before any records it. Then claim the Platinum reward."
+    cost: 70
+tags:
+  - web
+  - race-condition
+  - toctou
+  - concurrency

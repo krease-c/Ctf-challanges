@@ -1,0 +1,29 @@
+name: "MeridianPay"
+author: "TBD"
+category: web
+difficulty: hard
+value: 450
+type: standard          # CTFd static flag
+description: |
+  MeridianPay is an online banking portal. The treasury operations account
+  (treasury.ops@meridianpay.example) can see a master recovery key that you want.
+
+  You can't guess its password - but you don't have to. Take the account over
+  and read the key.
+
+  Connection: http://HOST:PORT
+
+  Flag format: flag{...}
+flags:
+  - flag{pr3d1ct4bl3_r3s3t_t0k3ns_t4k3_0v3r_4ccounts}
+connection_info: "http://HOST:PORT"
+hints:
+  - content: "Use the 'forgot password' flow. How is the reset token built? It isn't random - think about what inputs the server has when it makes one."
+    cost: 40
+  - content: "token = sha256(email + ':' + unix_second)[:20], no secret. Request a reset for the admin, read the server's Date header, and recompute the token for a few seconds around it."
+    cost: 70
+tags:
+  - web
+  - authentication
+  - password-reset
+  - predictable-token

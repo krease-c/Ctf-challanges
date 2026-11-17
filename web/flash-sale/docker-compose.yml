@@ -1,0 +1,20 @@
+services:
+  flash-sale:
+    build: .
+    image: ctf-rewards-wallet
+    container_name: ctf-rewards-wallet
+    restart: unless-stopped
+    ports:
+      - "8004:8004"
+    environment:
+      # FLAG='flag{...}' docker compose up -d --build
+      FLAG: "${FLAG:-flag{test_flag_set_FLAG_env_var}}"
+    read_only: true
+    tmpfs:
+      - /tmp
+    mem_limit: 128m
+    pids_limit: 256         # room for the thread pool
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true

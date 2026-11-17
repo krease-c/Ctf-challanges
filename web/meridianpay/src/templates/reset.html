@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% block t %}Choose a new password · MeridianPay{% endblock %}{% block body %}
+<div class="split">
+  <div class="brandpane">
+    <div class="logo">Meridian<i>Pay</i></div>
+    <h2>Choose a new password.</h2>
+    <p>Pick something strong and unique. You'll use it next time you sign in.</p>
+  </div>
+  <div class="formpane"><div class="box">
+    <h1>Set a new password</h1>
+    <p class="lead">Paste the link details from your email.</p>
+    <form method="post" action="/reset">
+      <label>Account email</label><input name="email" type="email" value="{{ email }}">
+      <label>Reset token</label><input name="token" value="{{ token }}">
+      <label>New password</label><input name="password" type="password">
+      {% if msg %}<div class="alert {{ 'ok' if ok else 'err' }}">{{ msg }}</div>{% endif %}
+      <button type="submit">Update password</button>
+      <div class="row"><a href="/login">← Back to sign in</a></div>
+    </form>
+  </div></div>
+</div>{% endblock %}

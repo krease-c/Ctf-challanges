@@ -1,0 +1,21 @@
+services:
+  badge-forge:
+    build: .
+    image: ctf-badge-forge
+    container_name: ctf-badge-forge
+    restart: unless-stopped
+    ports:
+      - "8003:8003"
+    environment:
+      # FLAG='flag{...}' docker compose up -d --build
+      FLAG: "${FLAG:-flag{test_flag_set_FLAG_env_var}}"
+      FLAG_PATH: "/tmp/flag.txt"
+    read_only: true
+    tmpfs:
+      - /tmp                 # the flag file is written here at startup
+    mem_limit: 128m
+    pids_limit: 128
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true

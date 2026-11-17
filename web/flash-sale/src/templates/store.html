@@ -1,0 +1,67 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northwind Rewards</title>
+<style>
+ :root{--bg:#0b0e13;--card:#141922;--line:#222a36;--ink:#eaf0f7;--sub:#93a0b2;--a:#f4b400;--a2:#ffd454;--ok:#34d399;--bad:#f87171}
+ *{box-sizing:border-box}
+ body{margin:0;font-family:"Segoe UI",system-ui,Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+ header{display:flex;align-items:center;gap:14px;padding:16px 26px;border-bottom:1px solid var(--line);
+   background:linear-gradient(180deg,#121722,#0b0e13)}
+ .brand{font-weight:800;letter-spacing:.4px}.brand span{color:var(--a2)}
+ .pts{margin-left:auto;display:flex;align-items:center;gap:8px;background:#0e141d;border:1px solid var(--line);
+   padding:8px 14px;border-radius:999px;font-weight:700}
+ .pts b{color:var(--a2)} .pts small{color:var(--sub);font-weight:500}
+ main{max-width:960px;margin:0 auto;padding:30px 20px 60px}
+ .hero{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;margin-bottom:20px}
+ h1{font-size:24px;margin:0} .hero p{color:var(--sub);margin:4px 0 0;font-size:14px}
+ .promo{display:flex;gap:8px}
+ .promo input{padding:11px 12px;border:1px solid var(--line);border-radius:9px;background:#0e141d;color:var(--ink);
+   font-size:14px;min-width:170px}
+ .promo button{padding:11px 16px;border:0;border-radius:9px;font-weight:700;cursor:pointer;color:#241c00;
+   background:linear-gradient(135deg,var(--a),var(--a2))}
+ .banner{padding:11px 15px;border-radius:10px;margin-bottom:18px;font-size:14px}
+ .good{background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.4);color:#86efac}
+ .bad{background:rgba(248,113,113,.1);border:1px solid rgba(248,113,113,.4);color:#fca5a5}
+ .info{background:#121722;border:1px solid var(--line);color:var(--sub)}
+ .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+ .reward{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column}
+ .reward.prem{border-color:#6b5a17;background:linear-gradient(160deg,#1c1a0e,#141922);position:relative}
+ .reward.prem::after{content:"EXCLUSIVE";position:absolute;top:12px;right:12px;font-size:10px;letter-spacing:1px;
+   color:#241c00;background:linear-gradient(135deg,var(--a),var(--a2));padding:3px 8px;border-radius:999px;font-weight:800}
+ .reward h3{margin:0 0 6px;font-size:16px}
+ .reward p{color:var(--sub);font-size:13px;margin:0 0 14px;flex:1}
+ .cost{font-weight:800;color:var(--a2);margin-bottom:12px}
+ .reward button{padding:10px;border:0;border-radius:9px;font-weight:700;cursor:pointer;background:#1b222e;color:var(--ink);
+   border:1px solid var(--line)}
+ .reward.prem button{background:linear-gradient(135deg,var(--a),var(--a2));color:#241c00;border:0}
+ footer{max-width:960px;margin:0 auto;padding:0 20px 40px;color:var(--sub);font-size:12px}
+</style></head><body>
+<header>
+  <div class="brand">NORTHWIND <span>Rewards</span></div>
+  <div class="pts">★ <b>{{ member.points }}</b> <small>points</small></div>
+</header>
+<main>
+  <div class="hero">
+    <div><h1>Reward store</h1><p>Spend your points on airtime, data, gift cards and exclusive drops.</p></div>
+    <form class="promo" method="post" action="/promo">
+      <input name="code" placeholder="Promo code" aria-label="Promo code">
+      <button type="submit">Apply</button>
+    </form>
+  </div>
+  {% if message %}<div class="banner {{ tone }}">{{ message }}</div>{% endif %}
+  <div class="grid">
+    {% for r in catalog %}
+    <div class="reward {{ 'prem' if r.premium }}">
+      <h3>{{ r.name }}</h3>
+      <p>{{ r.blurb }}</p>
+      <div class="cost">{{ r.cost }} pts</div>
+      <form method="post" action="/checkout">
+        <input type="hidden" name="item" value="{{ r.id }}">
+        <button type="submit">Redeem</button>
+      </form>
+    </div>
+    {% endfor %}
+  </div>
+</main>
+<footer>Northwind Devices · Rewards programme · Points have no cash value. Terms apply.</footer>
+</body></html>

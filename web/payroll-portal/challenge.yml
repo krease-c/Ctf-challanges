@@ -1,0 +1,29 @@
+name: "Payroll Portal"
+author: "TBD"
+category: web
+difficulty: easy
+value: 150
+type: standard          # CTFd static flag
+description: |
+  Northwind's self-service payroll portal lets each employee view their own
+  payslip. We're told the demo employee account is fair game for testing.
+
+  Demo login:  emp2041 / Payroll#2026
+
+  See if "your own payslip only" really holds.
+
+  Connection: http://HOST:PORT   (replace with the deployed address)
+
+  Flag format: flag{...}
+flags:
+  - flag{h1dd3n_f13lds_ar3_n0t_0wn3rsh1p}
+connection_info: "http://HOST:PORT"
+hints:
+  - content: "Look closely at the form that opens your payslip. What does it send, and does the server check that it belongs to you?"
+    cost: 15
+  - content: "The staff directory lists everyone's account id, including the CEO's. The payslip form decides whose payslip to show from a field you control."
+    cost: 25
+tags:
+  - web
+  - idor
+  - access-control

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PulseFit · Dashboard</title>
+<style>
+  :root{--bg:#0c0f14;--panel:#141a22;--panel2:#10151c;--line:#232b36;--ink:#eaf1f8;--sub:#90a0b3;
+        --a:#ff4d6d;--a2:#ff7a5c;--ok:#34d399}
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0;font-family:"Segoe UI",system-ui,Roboto,sans-serif;color:var(--ink);background:var(--bg);
+       display:grid;grid-template-columns:232px 1fr;min-height:100vh}
+  /* --- sidebar --- */
+  aside{background:linear-gradient(180deg,#121722,#0b0e13);border-right:1px solid var(--line);
+        display:flex;flex-direction:column;padding:20px 14px;position:sticky;top:0;height:100vh}
+  .logo{font-weight:800;letter-spacing:.5px;font-size:19px;padding:6px 10px 20px}
+  .logo span{background:linear-gradient(135deg,var(--a),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  nav a{display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:10px;color:var(--sub);
+        text-decoration:none;font-size:14px;margin-bottom:3px}
+  nav a.active{background:#1a2330;color:var(--ink)}
+  nav a:hover{color:var(--ink)}
+  nav a .dot{width:8px;height:8px;border-radius:50%;background:#2c3747}
+  nav a.active .dot{background:linear-gradient(135deg,var(--a),var(--a2))}
+  .side-foot{margin-top:auto;display:flex;align-items:center;gap:10px;padding:10px;border-top:1px solid var(--line)}
+  .avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--a),var(--a2));
+          display:grid;place-items:center;font-weight:800;color:#2a0d12}
+  .side-foot .u{font-size:13px}.side-foot .u small{display:block;color:var(--sub)}
+  /* --- main --- */
+  main{padding:26px 34px 50px;overflow:auto}
+  .topline{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+  .topline h1{font-size:23px;margin:0}.topline p{margin:3px 0 0;color:var(--sub);font-size:14px}
+  .search{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;color:var(--sub);
+          font-size:13px;min-width:220px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:22px}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+  .stat .l{color:var(--sub);font-size:12px;text-transform:uppercase;letter-spacing:1px}
+  .stat .n{font-size:30px;font-weight:800;margin-top:6px}
+  .stat .n small{font-size:14px;color:var(--sub);font-weight:600}
+  .cols{display:grid;grid-template-columns:1.6fr 1fr;gap:16px}
+  @media(max-width:860px){body{grid-template-columns:1fr}aside{display:none}.cols{grid-template-columns:1fr}.stats{grid-template-columns:1fr}}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+  .panel h2{font-size:15px;margin:0 0 14px}
+  .wk{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+  .wk:last-child{border-bottom:0}
+  .wk .ico{width:30px;height:30px;border-radius:9px;background:#1b2330;display:inline-grid;place-items:center;margin-right:10px}
+  .wk b{font-weight:600}.wk .min{color:var(--sub)}
+  .goal{margin-bottom:16px}.goal .row{display:flex;justify-content:space-between;font-size:13px;margin-bottom:7px}
+  .goal .bar{height:8px;border-radius:999px;background:#1b2330;overflow:hidden}
+  .goal .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--a),var(--a2))}
+</style>
+</head>
+<body>
+  <aside>
+    <div class="logo">Pulse<span>Fit</span></div>
+    <nav>
+      <a class="active" href="#"><span class="dot"></span> Dashboard</a>
+      <a href="#"><span class="dot"></span> Workouts</a>
+      <a href="#"><span class="dot"></span> Progress</a>
+      <a href="#"><span class="dot"></span> Nutrition</a>
+      <a href="#"><span class="dot"></span> Settings</a>
+    </nav>
+    <div class="side-foot">
+      <div class="avatar" id="av">S</div>
+      <div class="u"><span id="who">loading…</span><small>Member</small></div>
+    </div>
+  </aside>
+
+  <main>
+    <div class="topline">
+      <div><h1>Good evening</h1><p>Here's your activity snapshot.</p></div>
+      <input class="search" placeholder="Search workouts, friends…" aria-label="Search">
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="l">Workouts</div><div class="n" id="s-workouts">—</div></div>
+      <div class="stat"><div class="l">Active minutes</div><div class="n" id="s-minutes">—</div></div>
+      <div class="stat"><div class="l">Day streak</div><div class="n">4 <small>days</small></div></div>
+    </div>
+
+    <div class="cols">
+      <div class="panel">
+        <h2>Recent workouts</h2>
+        <div id="workouts"><div class="wk"><span class="min">Loading…</span></div></div>
+      </div>
+      <div class="panel">
+        <h2>Weekly goals</h2>
+        <div class="goal"><div class="row"><span>Active minutes</span><span>73 / 150</span></div>
+          <div class="bar"><i style="width:49%"></i></div></div>
+        <div class="goal"><div class="row"><span>Workouts</span><span>2 / 5</span></div>
+          <div class="bar"><i style="width:40%"></i></div></div>
+        <div class="goal"><div class="row"><span>Distance</span><span>5.0 / 20 km</span></div>
+          <div class="bar"><i style="width:25%"></i></div></div>
+      </div>
+    </div>
+  </main>
+
+<script>
+  const TOKEN = "{{ token }}";
+  async function gql(query, variables){
+    const r = await fetch("/graphql", {
+      method:"POST",
+      headers:{"Content-Type":"application/json","Authorization":"Bearer "+TOKEN},
+      body: JSON.stringify({query, variables})
+    });
+    return (await r.json()).data;
+  }
+  (async ()=>{
+    const d = await gql(`{ me { username } workouts { title minutes } }`);
+    document.getElementById("who").textContent = "@"+d.me.username;
+    document.getElementById("av").textContent = d.me.username[0].toUpperCase();
+    const w = d.workouts;
+    document.getElementById("s-workouts").textContent = w.length;
+    document.getElementById("s-minutes").textContent = w.reduce((a,x)=>a+x.minutes,0);
+    document.getElementById("workouts").innerHTML = w.map(x=>
+      `<div class="wk"><span><span class="ico">🏃</span><b>${x.title}</b></span><span class="min">${x.minutes} min</span></div>`).join("");
+  })();
+</script>
+</body>
+</html>

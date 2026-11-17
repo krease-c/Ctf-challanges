@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% block t %}Sign in · MeridianPay{% endblock %}{% block body %}
+<div class="split">
+  <div class="brandpane">
+    <div class="logo">Meridian<i>Pay</i></div>
+    <h2>Banking that moves at the speed of your business.</h2>
+    <p>Secure online banking for 2.3 million customers across East Africa.</p>
+    <ul><li>Bank-grade encryption</li><li>Instant transfers, 24/7</li><li>Insured deposits</li></ul>
+  </div>
+  <div class="formpane"><div class="box">
+    <h1>Sign in</h1>
+    <p class="lead">Welcome back. Please enter your details.</p>
+    <form method="post" action="/login">
+      <label>Email</label><input name="email" type="email" autofocus>
+      <label>Password</label><input name="password" type="password">
+      {% if error %}<div class="alert err">{{ error }}</div>{% endif %}
+      <button type="submit">Sign in</button>
+      <div class="row"><span class="muted">Trouble signing in?</span><a href="/forgot">Forgot password?</a></div>
+    </form>
+  </div></div>
+</div>{% endblock %}

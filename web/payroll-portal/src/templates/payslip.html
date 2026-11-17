@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block body %}
+<div class="card">
+  <h1>Payslip &mdash; {{ rec.payslip.period }}</h1>
+  <p class="muted">{{ rec.name }} &middot; {{ rec.title }} &middot;
+     Account <span class="mono">{{ acc }}</span></p>
+  <table>
+    <tr><th>Gross pay</th><td>{{ rec.payslip.gross }}</td></tr>
+    <tr><th>Net pay</th><td>{{ rec.payslip.net }}</td></tr>
+    <tr><th>Notes</th><td>{{ rec.payslip.note }}</td></tr>
+  </table>
+  <p style="margin-top:16px"><a href="/portal">&larr; Back</a></p>
+</div>
+{% endblock %}

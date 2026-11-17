@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order confirmed · Northwind Rewards</title>
+<style>
+ body{margin:0;font-family:"Segoe UI",system-ui,Roboto,sans-serif;color:#eaf0f7;background:#0b0e13}
+ header{padding:16px 26px;border-bottom:1px solid #222a36;font-weight:800}
+ header span{color:#ffd454}
+ main{max-width:620px;margin:40px auto;padding:0 20px}
+ .card{background:#141922;border:1px solid #222a36;border-radius:16px;padding:28px;text-align:center}
+ .tick{width:56px;height:56px;border-radius:50%;background:rgba(52,211,153,.15);border:1px solid rgba(52,211,153,.5);
+   display:grid;place-items:center;margin:0 auto 14px;color:#34d399;font-size:28px}
+ h1{font-size:20px;margin:0 0 6px}.sub{color:#93a0b2;font-size:14px;margin:0 0 20px}
+ .code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:17px;background:#0e141d;border:1px dashed #3a4559;
+   border-radius:10px;padding:16px;color:#ffd454;word-break:break-all}
+ .meta{color:#93a0b2;font-size:13px;margin-top:18px}
+ a{color:#ffd454;text-decoration:none}
+</style></head><body>
+<header>NORTHWIND <span>Rewards</span></header>
+<main><div class="card">
+  <div class="tick">✓</div>
+  <h1>Reward unlocked: {{ item.name }}</h1>
+  <p class="sub">Keep this redemption code safe — it's your proof of reward.</p>
+  <div class="code">{{ code }}</div>
+  <p class="meta">{{ item.cost }} points redeemed · {{ points }} points remaining</p>
+  <p class="meta"><a href="/">← Back to the reward store</a></p>
+</div></main></body></html>

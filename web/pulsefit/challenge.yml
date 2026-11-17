@@ -1,0 +1,29 @@
+name: "PulseFit"
+author: "TBD"
+category: web
+difficulty: medium
+value: 300
+type: standard          # CTFd static flag
+description: |
+  PulseFit is a fitness tracker. The web dashboard is a thin client over the
+  same GraphQL API the mobile app uses. You're signed in as a demo member.
+
+  Members can only see their own data... supposedly. Recover coach Amina's
+  account recovery token.
+
+  Connection: http://HOST:PORT
+
+  Flag format: flag{...}
+flags:
+  - flag{gr4phql_1ntr0sp3ct10n_3xp0s3s_t00_much}
+connection_info: "http://HOST:PORT"
+hints:
+  - content: "The dashboard talks to /graphql. Introspection is enabled - query __schema / __type to map every query and field, not just the ones the UI uses."
+    cost: 30
+  - content: "There's a user(id) query and a recoveryToken field the dashboard never calls. The resolver checks you're logged in but not that the id is yours."
+    cost: 50
+tags:
+  - web
+  - graphql
+  - introspection
+  - access-control

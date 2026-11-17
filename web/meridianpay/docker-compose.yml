@@ -1,0 +1,21 @@
+services:
+  meridianpay:
+    build: .
+    image: ctf-meridianpay
+    container_name: ctf-meridianpay
+    restart: unless-stopped
+    ports:
+      - "8006:8006"
+    environment:
+      # FLAG='flag{...}' SECRET_KEY="$(openssl rand -hex 16)" docker compose up -d --build
+      FLAG: "${FLAG:-flag{test_flag_set_FLAG_env_var}}"
+      SECRET_KEY: "${SECRET_KEY:-}"
+    read_only: true
+    tmpfs:
+      - /tmp
+    mem_limit: 128m
+    pids_limit: 128
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true

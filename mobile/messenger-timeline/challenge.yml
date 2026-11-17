@@ -1,0 +1,30 @@
+name: "Messenger Timeline"
+author: "TBD"
+category: mobile
+difficulty: medium
+value: 250
+type: standard          # CTFd static flag
+description: |
+  Northwind Devices thinks someone on the hardware team leaked the
+  unreleased "Falcon" enclosure design to an outside buyer. We pulled the
+  chat app off the suspect's phone before they could wipe it.
+
+  Reconstruct the handoff and tell us who got the file, when, and the
+  code word they agreed on.
+
+  Build the flag as:  flag{handle_HHMM_codeword}
+  where HHMM is the send time in the phone's local timezone (24h).
+
+  Flag format: flag{...}
+flags:
+  - flag{bluefin_0213_falcon}
+hints:
+  - content: "The chat app stores messages in msgstore.db. A sent design file is a document message, not a photo. Which thread has one?"
+    cost: 25
+  - content: "The contact isn't saved under a real name. Check wa.db to see the handle. And read the extraction notes for the timezone and timestamp units."
+    cost: 40
+tags:
+  - android
+  - whatsapp
+  - sqlite
+  - timeline

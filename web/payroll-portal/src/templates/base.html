@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Northwind Payroll Portal</title>
+  <style>
+    :root { --nw:#0b5d63; --bg:#f4f6f7; --ink:#1c2528; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--ink); }
+    header { background:var(--nw); color:#fff; padding:14px 22px; display:flex; justify-content:space-between; align-items:center; }
+    header b { letter-spacing:.3px; }
+    header a { color:#d7f0f0; text-decoration:none; margin-left:16px; font-size:14px; }
+    main { max-width:760px; margin:28px auto; padding:0 18px; }
+    .card { background:#fff; border:1px solid #e1e6e8; border-radius:10px; padding:22px; margin-bottom:18px; }
+    h1 { font-size:20px; margin:.2em 0 .6em; }
+    h2 { font-size:16px; color:var(--nw); }
+    table { width:100%; border-collapse:collapse; }
+    th,td { text-align:left; padding:9px 8px; border-bottom:1px solid #eef1f2; font-size:14px; }
+    th { color:#5a6b6f; font-weight:600; }
+    button { background:var(--nw); color:#fff; border:0; border-radius:7px; padding:9px 14px; font-size:14px; cursor:pointer; }
+    input { width:100%; padding:9px; border:1px solid #cfd6d8; border-radius:7px; font-size:14px; }
+    label { font-size:13px; color:#5a6b6f; display:block; margin:10px 0 4px; }
+    .muted { color:#80908f; font-size:13px; }
+    .err { background:#fde8e8; color:#9b1c1c; padding:9px 12px; border-radius:7px; font-size:14px; }
+    .mono { font-family:ui-monospace,Menlo,Consolas,monospace; }
+  </style>
+</head>
+<body>
+  <header>
+    <b>NORTHWIND &middot; Payroll Portal</b>
+    <nav>
+      {% if session.get('account_id') %}
+        <a href="/portal">My Payslip</a>
+        <a href="/directory">Staff Directory</a>
+        <a href="/logout">Log out</a>
+      {% endif %}
+    </nav>
+  </header>
+  <main>{% block body %}{% endblock %}</main>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% block t %}Reset password · MeridianPay{% endblock %}{% block body %}
+<div class="split">
+  <div class="brandpane">
+    <div class="logo">Meridian<i>Pay</i></div>
+    <h2>We'll help you get back in.</h2>
+    <p>Enter your account email and we'll send a secure link to reset your password.</p>
+  </div>
+  <div class="formpane"><div class="box">
+    <h1>Forgot your password?</h1>
+    <p class="lead">We'll email you a reset link.</p>
+    {% if sent %}
+      <div class="alert info">If an account exists for that email, a reset link is on its way.
+        The link expires shortly for your security.</div>
+      <div class="row"><a href="/login">← Back to sign in</a><a href="/reset">I have a link</a></div>
+    {% else %}
+    <form method="post" action="/forgot">
+      <label>Account email</label><input name="email" type="email" autofocus>
+      <button type="submit">Send reset link</button>
+      <div class="row"><a href="/login">← Back to sign in</a></div>
+    </form>
+    {% endif %}
+  </div></div>
+</div>{% endblock %}

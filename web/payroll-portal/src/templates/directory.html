@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block body %}
+<div class="card">
+  <h1>Staff Directory</h1>
+  <p class="muted">Northwind Devices &middot; October 2026</p>
+  <table>
+    <tr><th>Name</th><th>Title</th><th>Account ID</th></tr>
+    {% for p in people %}
+    <tr><td>{{ p.name }}</td><td>{{ p.title }}</td><td class="mono">{{ p.id }}</td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,29 @@
+name: "Order Tracker"
+author: "TBD"
+category: web
+difficulty: medium
+value: 300
+type: standard          # CTFd static flag
+description: |
+  Northwind's order tracker tells you whether your order reference exists.
+  That's all it tells you... or is it?
+
+  There are no results to read on the page - just "found" or "not found".
+  The recovery flag is tucked away in the app's config table.
+
+  Connection: http://HOST:PORT
+
+  Flag format: flag{...}
+flags:
+  - flag{bl1nd_but_1_st1ll_r34d_y0ur_db}
+connection_info: "http://HOST:PORT"
+hints:
+  - content: "The reference field goes straight into a SQL query. The page never prints query results, but it does react differently to a true vs a false condition."
+    cost: 30
+  - content: "This is boolean-based blind SQLi (SQLite). Extract the flag from app_config a character at a time with substr()/unicode(), or point sqlmap at the ref parameter."
+    cost: 50
+tags:
+  - web
+  - sqli
+  - blind
+  - sqlite

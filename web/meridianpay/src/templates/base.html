@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>{% block t %}MeridianPay{% endblock %}</title>
+<style>
+ :root{--bg:#070b12;--ink:#0f1b2d;--line:#e3e9f2;--brand:#0a66c2;--brand2:#0a2e6b;--sub:#5b6b82;--ok:#0b8a4b;--bad:#c0392b}
+ *{box-sizing:border-box}
+ body{margin:0;font-family:"Segoe UI",system-ui,Roboto,sans-serif;color:var(--ink);background:#eef2f7}
+ .split{display:grid;grid-template-columns:1.1fr 1fr;min-height:100vh}
+ @media(max-width:820px){.split{grid-template-columns:1fr}.brandpane{display:none}}
+ .brandpane{position:relative;background:radial-gradient(800px 500px at 20% 10%,#12498f 0,transparent 60%),
+   linear-gradient(160deg,var(--brand2),#06142e);color:#eaf2ff;padding:54px 56px;display:flex;flex-direction:column}
+ .brandpane .logo{font-weight:800;font-size:22px;letter-spacing:.3px}
+ .brandpane .logo i{color:#6fb1ff;font-style:normal}
+ .brandpane h2{font-size:30px;line-height:1.25;margin:auto 0 10px;max-width:420px}
+ .brandpane p{color:#a9c4e6;max-width:400px;margin:0 0 30px;font-size:15px}
+ .brandpane ul{list-style:none;padding:0;margin:0;color:#cfe0f5;font-size:14px}
+ .brandpane li{padding:7px 0;display:flex;gap:10px;align-items:center}
+ .brandpane li::before{content:"✓";color:#6fb1ff;font-weight:800}
+ .formpane{display:flex;align-items:center;justify-content:center;padding:40px 24px;background:#fff}
+ .box{width:100%;max-width:380px}
+ .box h1{font-size:23px;margin:0 0 4px}.box .lead{color:var(--sub);margin:0 0 26px;font-size:14px}
+ label{display:block;font-size:13px;color:var(--sub);margin:14px 0 6px;font-weight:600}
+ input{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:9px;font-size:15px}
+ input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(10,102,194,.15)}
+ button{margin-top:20px;width:100%;padding:13px;border:0;border-radius:9px;background:var(--brand);color:#fff;
+   font-size:15px;font-weight:700;cursor:pointer}
+ button:hover{background:#0957a8}
+ .row{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:13px}
+ a{color:var(--brand);text-decoration:none}.muted{color:var(--sub);font-size:13px}
+ .alert{margin-top:16px;padding:11px 13px;border-radius:9px;font-size:14px}
+ .err{background:#fdecea;color:var(--bad);border:1px solid #f5c6cb}
+ .ok{background:#e8f6ee;color:var(--ok);border:1px solid #bfe6cd}
+ .info{background:#eaf3fb;color:#0a4d8c;border:1px solid #c7e0f4}
+</style></head><body>{% block body %}{% endblock %}</body></html>

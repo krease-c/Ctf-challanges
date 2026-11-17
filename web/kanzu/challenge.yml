@@ -1,0 +1,29 @@
+name: "Kanzu Workspace"
+author: "TBD"
+category: web
+difficulty: hard
+value: 450
+type: standard          # CTFd static flag
+description: |
+  Kanzu is a team workspace app. Members can tweak their UI preferences; only
+  workspace admins can open the Admin console, which holds the master workspace
+  key.
+
+  You're a regular member. Get into the Admin console.
+
+  Connection: http://HOST:PORT
+
+  Flag format: flag{...}
+flags:
+  - flag{pr0t0typ3_p0llut10n_m4k3s_3v3ry0n3_4dm1n}
+connection_info: "http://HOST:PORT"
+hints:
+  - content: "Saving preferences sends JSON that the server deep-merges into your settings. What happens if a key is named __proto__?"
+    cost: 40
+  - content: "Prototype pollution (Node). PATCH /api/preferences with {\"__proto__\":{\"isAdmin\":true}} using your session cookie, then open /admin with the same cookie."
+    cost: 70
+tags:
+  - web
+  - prototype-pollution
+  - nodejs
+  - access-control

@@ -1,0 +1,31 @@
+name: "Badge Forge"
+author: "TBD"
+category: web
+difficulty: medium
+value: 350
+type: standard          # CTFd static flag
+description: |
+  DevConf's "Badge Forge" lets attendees personalise their badge text, with
+  templating so you can drop your name in. The print service renders each badge
+  on the server and caches it under /tmp, right next to the master recovery
+  token in /tmp/flag.txt.
+
+  After last year's incident the organisers "disabled a few keywords". Read the
+  token anyway.
+
+  Connection: http://HOST:PORT
+
+  Flag format: flag{...}
+flags:
+  - flag{t3mpl4t3s_sh0uld_n3v3r_tru5t_us3r_1nput}
+connection_info: "http://HOST:PORT"
+hints:
+  - content: "The badge message is rendered as a server-side template. Prove it with {{7*7}}. Then note which keywords the filter rejects."
+    cost: 35
+  - content: "config, os, popen and the __mro__/__subclasses__ path are blocked. Reach Python's builtins through a Jinja global (lipsum/cycler) and open('/tmp/flag.txt')."
+    cost: 60
+tags:
+  - web
+  - ssti
+  - jinja2
+  - filter-bypass

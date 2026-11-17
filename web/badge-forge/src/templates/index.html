@@ -1,0 +1,53 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DevConf · Badge Forge</title>
+<style>
+ :root{--bg:#0e1116;--card:#171c26;--line:#28303f;--ink:#e8edf4;--sub:#9aa7b8;--a:#7c5cff;--a2:#22d3ee}
+ *{box-sizing:border-box}
+ body{margin:0;font-family:"Segoe UI",system-ui,Roboto,sans-serif;color:var(--ink);
+   background:radial-gradient(900px 500px at 10% -10%,#2a2150 0,transparent 55%),
+              radial-gradient(900px 500px at 100% 0,#09303a 0,transparent 55%),var(--bg)}
+ header{padding:18px 24px;border-bottom:1px solid var(--line);font-weight:800;letter-spacing:.5px}
+ header span{color:var(--a2)}
+ main{max-width:860px;margin:0 auto;padding:40px 20px;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+ @media(max-width:720px){main{grid-template-columns:1fr}}
+ .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+ h1{font-size:22px;margin:0 0 4px}.sub{color:var(--sub);font-size:14px;margin:0 0 18px}
+ label{display:block;font-size:13px;color:var(--sub);margin:14px 0 6px}
+ input,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);
+   background:#0b0f16;color:var(--ink);font-size:14px;font-family:ui-monospace,Menlo,Consolas,monospace}
+ textarea{min-height:92px;resize:vertical}
+ button{margin-top:16px;width:100%;padding:13px;border:0;border-radius:10px;font-weight:700;font-size:15px;
+   cursor:pointer;color:#0b0f16;background:linear-gradient(135deg,var(--a),var(--a2))}
+ .warn{margin-top:14px;background:#3a1d22;border:1px solid #7f2a34;color:#ffb4bd;padding:11px 13px;border-radius:9px;font-size:13px;word-break:break-word}
+ .badge{margin-top:6px;border-radius:16px;padding:24px;background:linear-gradient(145deg,#1b2333,#121622);
+   border:1px solid var(--line);min-height:150px;display:flex;flex-direction:column;justify-content:center}
+ .badge .evt{font-size:12px;letter-spacing:3px;color:var(--a2);text-transform:uppercase}
+ .badge .msg{font-size:20px;margin-top:10px;line-height:1.35;word-break:break-word}
+ .badge .foot{margin-top:18px;font-size:12px;color:var(--sub);border-top:1px dashed var(--line);padding-top:12px}
+ .hint{color:var(--sub);font-size:12px;margin-top:10px}
+ code{color:var(--a2)}
+</style></head><body>
+<header>DEV<span>CONF</span> · Badge Forge</header>
+<main>
+  <form class="panel" method="post">
+    <h1>Design your badge</h1>
+    <p class="sub">Personalise your conference badge. The message supports templating — use <code>{{ '{{ name }}' }}</code> to insert your name.</p>
+    <label>Your name</label>
+    <input name="name" value="{{ name }}">
+    <label>Badge message (template)</label>
+    <textarea name="message">{{ message }}</textarea>
+    <button type="submit">Forge badge</button>
+    {% if warn %}<div class="warn">{{ warn }}</div>{% endif %}
+    <p class="hint">Tip: organisers disabled a few keywords after last year's… incident.</p>
+  </form>
+  <div class="panel">
+    <h1>Preview</h1>
+    <p class="sub">This is how your badge will print.</p>
+    <div class="badge">
+      <div class="evt">DevConf 2026 · Nairobi</div>
+      <div class="msg">{% if rendered is not none %}{{ rendered }}{% else %}Forge a badge to preview it.{% endif %}</div>
+      <div class="foot">Attendee · Hall B · #devconf26</div>
+    </div>
+  </div>
+</main></body></html>

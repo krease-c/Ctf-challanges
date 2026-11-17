@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block body %}
+<div class="card">
+  <h1>Sign in</h1>
+  {% if error %}<p class="err">{{ error }}</p>{% endif %}
+  <form method="post">
+    <label>Username</label><input name="username" autofocus>
+    <label>Password</label><input name="password" type="password">
+    <div style="margin-top:16px"><button type="submit">Sign in</button></div>
+  </form>
+  <p class="muted" style="margin-top:18px">Demo employee account &mdash;
+     username <span class="mono">{{ demo_user }}</span>,
+     password <span class="mono">{{ demo_pass }}</span></p>
+</div>
+{% endblock %}

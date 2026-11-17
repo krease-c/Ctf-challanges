@@ -1,0 +1,30 @@
+name: "SecureNotes"
+author: "TBD"
+category: mobile
+difficulty: hard
+value: 450
+type: standard          # CTFd static flag
+description: |
+  Northwind issues locked-down phones with an in-house notes app,
+  "SecureNotes", that encrypts everything on device. We pulled the app and
+  its data from a suspect's handset. The app insists the vault is useless
+  off the device. Prove them wrong and read the notes.
+
+  You get the APK and a logical extraction of the app's data.
+
+  Flag format: flag{...}
+flags:
+  - flag{r3v3rs3_th3_k3y_fr0m_4ndr01d_1d}
+files:
+  - dist/securenotes_challenge.zip
+hints:
+  - content: "Decompile the APK (jadx). Find CryptoManager. What exactly goes into the key, and where would that value live in the data?"
+    cost: 50
+  - content: "The key input is the device ANDROID_ID. Android stores each app's ANDROID_ID in settings_ssaid.xml - pick the row for com.northwind.securenotes, not another app."
+    cost: 75
+tags:
+  - android
+  - apk
+  - jadx
+  - crypto
+  - reversing

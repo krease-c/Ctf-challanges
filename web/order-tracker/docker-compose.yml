@@ -1,0 +1,21 @@
+services:
+  order-tracker:
+    build: .
+    image: ctf-order-tracker
+    container_name: ctf-order-tracker
+    restart: unless-stopped
+    ports:
+      - "8002:8002"
+    environment:
+      # FLAG='flag{...}' docker compose up -d --build
+      FLAG: "${FLAG:-flag{test_flag_set_FLAG_env_var}}"
+      DB_PATH: "/tmp/tracker.db"
+    read_only: true
+    tmpfs:
+      - /tmp                 # the sqlite DB is rebuilt here at startup
+    mem_limit: 128m
+    pids_limit: 128
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true

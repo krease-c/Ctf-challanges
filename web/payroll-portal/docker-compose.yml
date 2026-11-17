@@ -1,0 +1,22 @@
+services:
+  payroll-portal:
+    build: .
+    image: ctf-payroll-portal
+    container_name: ctf-payroll-portal
+    restart: unless-stopped
+    ports:
+      - "8001:8001"          # expose on host 8001; put behind your reverse proxy
+    environment:
+      # Set the real flag and a random session secret at deploy time, e.g.:
+      #   FLAG='flag{...}' SECRET_KEY="$(openssl rand -hex 16)" docker compose up -d
+      FLAG: "${FLAG:-flag{test_flag_set_FLAG_env_var}}"
+      SECRET_KEY: "${SECRET_KEY:-change-me-at-deploy}"
+    read_only: true
+    tmpfs:
+      - /tmp
+    mem_limit: 128m
+    pids_limit: 128
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true

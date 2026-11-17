@@ -1,0 +1,27 @@
+name: "Pattern Lock"
+author: "TBD"
+category: mobile
+difficulty: easy
+value: 100
+type: standard          # CTFd static flag
+description: |
+  We pulled a partial extraction from a suspect's Android phone before it
+  was wiped. Their files are locked inside a "SecureVault" app.
+
+  The suspect is lazy and reuses their lock-screen pattern everywhere.
+  Get into the vault.
+
+  Flag format: flag{...}
+flags:
+  - flag{p4tt3rn_l0ck5_4r3_ju5t_sh41_w1th_9_d0ts}
+files:
+  - dist/phone_extract.zip
+hints:
+  - content: "Older Android versions store the lock pattern in /data/system/gesture.key. How is it stored, and how many possible patterns are there?"
+    cost: 10
+  - content: "Check how the vault app expects the pattern to be written."
+    cost: 15
+tags:
+  - android
+  - gesture-key
+  - hash-cracking

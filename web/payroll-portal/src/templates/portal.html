@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block body %}
+<div class="card">
+  <h1>Welcome, {{ me.name }}</h1>
+  <p class="muted">{{ me.title }} &middot; Account <span class="mono">{{ acc }}</span></p>
+</div>
+<div class="card">
+  <h2>View a payslip</h2>
+  <p class="muted">Select a payslip to view. Your account is loaded automatically.</p>
+  <form method="post" action="/payslip">
+    <input type="hidden" name="account_id" value="{{ acc }}">
+    <label>Pay period</label>
+    <input name="period" value="October 2026" readonly>
+    <div style="margin-top:16px"><button type="submit">Open payslip</button></div>
+  </form>
+</div>
+{% endblock %}
